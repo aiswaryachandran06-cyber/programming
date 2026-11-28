@@ -1,0 +1,91 @@
+#include <stdio.h>
+#define MAX 50
+
+int main()
+{
+    char name[MAX][30];
+    int qty[MAX];
+    float price[MAX];
+    int count = 0;
+    int choice, i, sno, add;
+
+    do
+    {
+        printf("\n===== INVENTORY MANAGEMENT =====\n");
+        printf("1. Add Item\n");
+        printf("2. View All Items\n");
+        printf("3. Add Stock\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1: /* Add item */
+            if (count == MAX)
+            {
+                printf("Inventory full!\n");
+            }
+            else
+            {
+                printf("Enter item name: ");
+                scanf(" %29[^\n]", name[count]);
+                printf("Enter quantity: ");
+                scanf("%d", &qty[count]);
+                printf("Enter price: ");
+                scanf("%f", &price[count]);
+                count++;
+                printf("Item added with S.No. %d\n", count);
+            }
+            break;
+
+        case 2: /* View all */
+            if (count == 0)
+            {
+                printf("No items yet.\n");
+            }
+            else
+            {
+                printf("\nS.No.  Name                 Qty    Price\n");
+                for (i = 0; i < count; i++)
+                {
+                    printf("%-6d %-20s %-6d %.2f\n",
+                           i + 1, name[i], qty[i], price[i]);
+                }
+            }
+            break;
+
+        case 3: /* Add stock */
+            if (count == 0)
+            {
+                printf("No items yet.\n");
+            }
+            else
+            {
+                printf("Enter S.No.: ");
+                scanf("%d", &sno);
+                if (sno < 1 || sno > count)
+                {
+                    printf("Invalid S.No.\n");
+                }
+                else
+                {
+                    printf("Enter quantity to add: ");
+                    scanf("%d", &add);
+                    qty[sno - 1] = qty[sno - 1] + add;
+                    printf("Stock updated. New quantity = %d\n", qty[sno - 1]);
+                }
+            }
+            break;
+
+        case 4:
+            printf("Goodbye!\n");
+            break;
+
+        default:
+            printf("Invalid choice!\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}
